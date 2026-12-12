@@ -1325,7 +1325,7 @@ CI ◀─────┘ skip</pre><b>attest</b><span>The time bonus. What the g
       you: "You write and accept the ADRs. The harness only reads them.",
       what: "Before planning, the agent asks what your team already decided. If two records disagree, it stops and asks you instead of picking a side.",
       term: '<span class="p">$</span> grh decisions resolve auth.session\n<span class="v">decided</span> · ADR-0031 · exit 0' },
-    { name: "Plan", sec: 1, check: null, skills: ["plan-review", "programme"], agents: ["plan-review panel: architect, backend, language, platform, product, UX research…"],
+    { name: "Plan", sec: 1, check: null, skills: ["plan-review", "programme", "greenrack-mockup"], agents: ["plan-review panel: architect, backend, language, platform, product, UX research…"],
       design: "For a new screen, the agent drafts mockups from the component catalog and checks them over MCP before the plan.",
       you: "You approve the plan. Nothing is built before that.",
       what: "The agent writes a plan. A panel of reviewer agents reads it before you do, each from its own angle, and the plan is fixed before it reaches you. The plan also names the code-review profiles that will read the code. Work too big for one session becomes a programme map instead. <a href=\"#agents\">How the agents hand work over</a>." },
