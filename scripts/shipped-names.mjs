@@ -1,10 +1,10 @@
 // Regenerates tests/fixtures/shipped.json: the skill and agent names each part really ships, read
 // from the default branch of the three source repositories (never their working trees).
 //
-//   node scripts/shipped-names.mjs [--skills <dir>] [--relais <dir>] [--duro <dir>]
+//   node scripts/shipped-names.mjs [--skills <dir>] [--relais <dir>] [--greenrack <dir>]
 //
 // The directories default to sibling clones of this repository: ../greenharness-skills, ../relais
-// and ../duro-design-system. Run `git fetch` in each first; the fixture records the sha it read.
+// and ../greenrack. Run `git fetch` in each first; the fixture records the sha it read.
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -20,7 +20,7 @@ const arg = (flag, fallback) => {
 const dirs = {
   skills: arg("--skills", "../greenharness-skills"),
   relais: arg("--relais", "../relais"),
-  duro: arg("--duro", "../duro-design-system"),
+  greenrack: arg("--greenrack", "../greenrack"),
 };
 const git = (dir, ...args) =>
   execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" });
@@ -84,10 +84,10 @@ const sources = [
     agents: installAgents.sort(),
   },
   {
-    repo: "duro-design-system",
+    repo: "greenrack",
     path: "packages/cli/skills",
-    sha: sha(dirs.duro),
-    skills: tree(dirs.duro, "packages/cli/skills").sort(),
+    sha: sha(dirs.greenrack),
+    skills: tree(dirs.greenrack, "packages/cli/skills").sort(),
     agents: [],
   },
 ];

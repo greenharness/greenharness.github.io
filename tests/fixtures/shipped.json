@@ -9,15 +9,19 @@
     {
       "repo": "greenharness/skills",
       "path": "parts/*/skills, parts/*/agents",
-      "sha": "0c9a2f84b393b23df653a93cc318ecd61c581fdd",
+      "sha": "9cca0ef93d5a3020ae6c12ff84b55509632b3a8e",
       "skills": [
         "accessibility",
+        "agent-model-fallback",
+        "browser-check-runner",
+        "create-verify-skill",
         "diagnosing-bugs",
         "interface",
         "interface-review",
         "layout",
         "merge-when-green",
         "motion-design",
+        "plan-picture",
         "plan-review",
         "relais-architecture-conflict",
         "relais-verified-push",
@@ -28,6 +32,7 @@
         "writing"
       ],
       "agents": [
+        "browser-check",
         "code-review-architect",
         "code-review-backend",
         "code-review-language",
@@ -43,7 +48,9 @@
         "plan-review-language",
         "plan-review-platform",
         "plan-review-po",
+        "plan-review-react",
         "plan-review-tui",
+        "plan-review-ui-design",
         "plan-review-unix",
         "plan-review-ux-research"
       ]
@@ -51,22 +58,22 @@
     {
       "repo": "relais",
       "path": "claude-plugin/skills",
-      "sha": "ce29fb36438fa9c82feb52ef80a845985bbebd37",
+      "sha": "2c88b7eb723b46db6905bbd71d2ba8643cedea1f",
       "skills": ["programme", "relais"],
       "agents": []
     },
     {
       "repo": "relais",
       "path": "crates/relais/src/install/mod.rs",
-      "sha": "ce29fb36438fa9c82feb52ef80a845985bbebd37",
+      "sha": "2c88b7eb723b46db6905bbd71d2ba8643cedea1f",
       "skills": [],
       "agents": ["relais-implementation", "relais-research", "relais-review"]
     },
     {
-      "repo": "duro-design-system",
+      "repo": "greenrack",
       "path": "packages/cli/skills",
-      "sha": "07c674d60072499469cbfa9691aca49d9ef2e210",
-      "skills": ["colors", "typography", "ui"],
+      "sha": "073a82e053d4b36b8c67a29f7f38e1f2ac308e70",
+      "skills": ["colors", "greenrack-mockup", "typography", "ui"],
       "agents": []
     }
   ]

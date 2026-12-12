@@ -391,7 +391,7 @@ CI ◀─────┘ skip</pre><b>attest</b><span>The time bonus. What the g
       <div><b>Tokens and a theme</b><span>One file of tokens (colors, fonts, radii, sizes) themes every component. This page is themed that way: change a color in the theme panel on the <a href="#designCard">design card</a> and the whole page follows.</span></div>
       <div><b>A catalog the agent queries, over MCP</b><span><code>greenrack_list</code>, <code>greenrack_lookup</code> and <code>greenrack_manifest</code> tell the agent which component to use and which props it takes. <code>greenrack_mockup_canvas</code> and <code>greenrack_mockup_check</code> build a mockup and check it before any code. A session-start hook puts the catalog in front of the agent, and a prompt hook suggests plan mode for a new screen.</span></div>
       <div><b>Lint rules</b><span>No raw colors or sizes, no raw HTML elements, design-system components instead. The eight rules run at the commit, through gate:</span><span class="chips"><span class="chip">no-raw-design-values</span><span class="chip">no-raw-html-element</span><span class="chip">no-raw-breakpoint-query</span><span class="chip">no-raw-layer-values</span><span class="chip">prefer-ds-form-components</span><span class="chip">no-tokens-barrel-import</span><span class="chip">no-flex-grow-web</span><span class="chip">no-deprecated-table-parts</span></span></div>
-      <div><b>Skills and checks</b><span>The <code>ui</code>, <code>colors</code> and <code>typography</code> skills teach the agent the system. <code>greenrack doctor</code> checks how an app wires the design system into its build, and <code>greenrack hook install --check</code> keeps every repository's hooks identical.</span></div>
+      <div><b>Skills and checks</b><span>The <code>ui</code>, <code>colors</code>, <code>typography</code> and <code>greenrack-mockup</code> skills teach the agent the system. <code>greenrack doctor</code> checks how an app wires the design system into its build, and <code>greenrack hook install --check</code> keeps every repository's hooks identical.</span></div>
     </div>
   </section>
 
@@ -423,7 +423,7 @@ CI ◀─────┘ skip</pre><b>attest</b><span>The time bonus. What the g
         <tr><td>decisions</td><td><span class="chip">relais-architecture-conflict</span></td><td class="none">—</td></tr>
         <tr><td>router</td><td><span class="chip">relais</span><span class="chip">programme</span></td><td><span class="chip">relais-implementation</span><span class="chip">relais-research</span><span class="chip">relais-review</span></td></tr>
         <tr><td>gate</td><td><span class="chip">relais-verified-push</span><span class="chip">merge-when-green</span><span class="chip">tag-release</span></td><td class="none">—</td></tr>
-        <tr><td>design</td><td><span class="chip">ui</span><span class="chip">colors</span><span class="chip">typography</span></td><td class="none">—</td></tr>
+        <tr><td>design</td><td><span class="chip">ui</span><span class="chip">colors</span><span class="chip">typography</span><span class="chip">greenrack-mockup</span></td><td class="none">—</td></tr>
         <tr><td>workflow pack</td><td><span class="chip">plan-review</span><span class="chip">worktree-task</span><span class="chip">diagnosing-bugs</span><span class="chip">retro</span><span class="chip">worktree-sweep</span><span class="chip">interface-review</span><span class="chip">interface</span><span class="chip">accessibility</span><span class="chip">layout</span><span class="chip">writing</span><span class="chip">motion-design</span></td><td><span class="chip">plan-review panel (9)</span><span class="chip">code-review profiles (7)</span><span class="chip">implementation-review</span><span class="chip">interface-review</span></td></tr>
       </tbody>
     </table></div>
@@ -1325,7 +1325,7 @@ CI ◀─────┘ skip</pre><b>attest</b><span>The time bonus. What the g
       you: "You write and accept the ADRs. The harness only reads them.",
       what: "Before planning, the agent asks what your team already decided. If two records disagree, it stops and asks you instead of picking a side.",
       term: '<span class="p">$</span> grh decisions resolve auth.session\n<span class="v">decided</span> · ADR-0031 · exit 0' },
-    { name: "Plan", sec: 1, check: null, skills: ["plan-review", "programme"], agents: ["plan-review panel: architect, backend, language, platform, product, UX research…"],
+    { name: "Plan", sec: 1, check: null, skills: ["plan-review", "programme", "greenrack-mockup"], agents: ["plan-review panel: architect, backend, language, platform, product, UX research…"],
       design: "For a new screen, the agent drafts mockups from the component catalog and checks them over MCP before the plan.",
       you: "You approve the plan. Nothing is built before that.",
       what: "The agent writes a plan. A panel of reviewer agents reads it before you do, each from its own angle, and the plan is fixed before it reaches you. The plan also names the code-review profiles that will read the code. Work too big for one session becomes a programme map instead. <a href=\"#agents\">How the agents hand work over</a>." },
@@ -1342,7 +1342,7 @@ CI ◀─────┘ skip</pre><b>attest</b><span>The time bonus. What the g
       vs: "Stock servers run whatever version is on PATH, answer empty while they load, and follow the agent's current directory. fleet-lsp runs the version the repository's lockfile pins, answers once the server has loaded, for the versions it has measured, and routes each request by file to its own repository, worktrees included.",
       term: '<span class="p">$</span> fleet-lsp doctor\ntypescript  <span class="v">verified</span> 5.9.3\n  pin: pnpm-lock.yaml typescript 5.9.3\n  server: node_modules/.bin/typescript-language-server' },
     { name: "Code", sec: 2, check: "guardrails", skills: ["diagnosing-bugs"], agents: [], you: null,
-      design: "The agent builds from the component catalog, served over MCP, with the ui, colors and typography skills.",
+      design: "The agent builds from the component catalog, served over MCP, with the ui, colors, typography and greenrack-mockup skills.",
       what: "Every command the agent runs is read first, and known mistakes are refused with the reason. A bug with an unknown cause starts from a failing check, not a guess.",
       term: '<span class="p">$</span> git push 2>&1 | tail -5\n<span class="x">✗ guardrails</span> · pipe-to-tail · denied' },
     { name: "Commit", sec: 2, check: "gate", skills: [], agents: [], you: null,
