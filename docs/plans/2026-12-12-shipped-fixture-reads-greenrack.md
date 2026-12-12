@@ -16,4 +16,4 @@ repos: [gh-site-import]
 
 ## Code review
 
-- lang:typescript
+- gh-site-import: none — a script rename, a regenerated fixture and page copy
