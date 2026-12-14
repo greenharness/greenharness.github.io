@@ -175,3 +175,7 @@ test("every --gr-* name the page reads or theme.js writes is defined by the pinn
   const missing = [...used].filter((name) => !defined.has(name));
   assert.deepEqual(missing, [], "names vars.css does not define");
 });
+
+test("the page starts with a doctype, so it renders in standards mode", () => {
+  assert.match(html, /^<!doctype html>/i);
+});
